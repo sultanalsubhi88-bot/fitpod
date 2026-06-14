@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitPod — كبسولات التدريب الذكية</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg:       #080812;
+    --surface:  #0F0F1E;
+    --card:     #13131F;
+    --border:   #1C1C30;
+    --violet:   #6C63FF;
+    --violet2:  #9B5DE5;
+    --gold:     #F5A623;
+    --gold2:    #FFD166;
+    --green:    #22C55E;
+    --text:     #F0F0FF;
+    --muted:    #6B6B8A;
+    --light:    #AAAABF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── CANVAS BG ── */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    background: rgba(8,8,18,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 22px; font-weight: 800; color: var(--text);
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--violet), var(--violet2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo span { color: var(--violet); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--violet), var(--violet2));
+    color: white; border: none; padding: 10px 22px;
+    border-radius: 25px; font-family: 'Tajawal', sans-serif;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: opacity .2s, transform .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .nav-cta:hover { opacity: .88; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 5% 80px;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(108,99,255,.12);
+    border: 1px solid rgba(108,99,255,.35);
+    color: #A89FFF;
+    padding: 7px 18px; border-radius: 30px;
+    font-size: 14px; font-weight: 600;
+    margin-bottom: 32px;
+    animation: fadeUp .6s ease both;
+  }
+  .badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  h1 .grad {
+    background: linear-gradient(135deg, var(--violet), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.2vw, 21px);
+    color: var(--light);
+    max-width: 600px;
+    margin: 0 auto 48px;
+    font-weight: 400;
+    animation: fadeUp .7s .2s ease both;
+  }
+
+  /* ── WAITLIST FORM ── */
+  .waitlist-box {
+    background: rgba(15,15,30,.8);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 40px;
+    max-width: 520px; width: 100%;
+    margin: 0 auto 56px;
+    backdrop-filter: blur(10px);
+    animation: fadeUp .7s .3s ease both;
+  }
+  .waitlist-box h2 {
+    font-size: 20px; font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .waitlist-box p {
+    color: var(--muted); font-size: 14px; margin-bottom: 24px;
+  }
+
+  .form-row {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .input-wrap {
+    position: relative;
+  }
+  .input-wrap .icon {
+    position: absolute;
+    right: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 17px; pointer-events: none;
+  }
+  .form-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 44px 14px 16px;
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--violet); }
+  .form-input::placeholder { color: var(--muted); }
+
+  .city-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236B6B8A' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--violet), var(--violet2));
+    color: white; border: none;
+    padding: 16px; border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 17px; font-weight: 800;
+    cursor: pointer;
+    transition: opacity .2s, transform .2s;
+    margin-top: 4px;
+    position: relative; overflow: hidden;
+  }
+  .submit-btn:hover { opacity: .9; transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+
+  .submit-btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+  }
+
+  .privacy-note {
+    color: var(--muted); font-size: 12px;
+    margin-top: 12px; text-align: center;
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    text-align: center; padding: 24px 0;
+  }
+  .success-msg .check { font-size: 52px; margin-bottom: 12px; }
+  .success-msg h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .success-msg p { color: var(--light); font-size: 15px; }
+
+  /* ── SOCIAL PROOF ── */
+  .social-proof {
+    display: flex; align-items: center; gap: 14px;
+    justify-content: center;
+    animation: fadeUp .7s .4s ease both;
+    flex-wrap: wrap;
+  }
+  .avatars {
+    display: flex;
+  }
+  .avatars span {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid var(--bg);
+    background: linear-gradient(135deg, var(--violet), var(--violet2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    margin-left: -10px;
+  }
+  .avatars span:first-child { margin-left: 0; }
+  .proof-text { color: var(--light); font-size: 14px; }
+  .proof-text strong { color: var(--green); }
+
+  /* ── STATS ROW ── */
+  .stats {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 0;
+  }
+  .stat {
+    background: var(--surface);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--violet), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label { color: var(--muted); font-size: 14px; font-weight: 500; }
+
+  /* ── HOW IT WORKS ── */
+  .section {
+    position: relative; z-index: 1;
+    padding: 100px 5%;
+  }
+  .section-label {
+    text-align: center;
+    color: var(--violet);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--light);
+    font-size: 17px;
+    max-width: 540px;
+    margin: 0 auto 64px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .step {
+    background: var(--card);
+    padding: 36px 28px;
+    position: relative;
+    transition: background .2s;
+  }
+  .step:hover { background: #171728; }
+  .step-num {
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(108,99,255,.15);
+    line-height: 1;
+    margin-bottom: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .step-icon { font-size: 28px; margin-bottom: 12px; }
+  .step h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .step p { color: var(--light); font-size: 14px; line-height: 1.6; }
+
+  /* ── POD TYPES ── */
+  .pods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .pod-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    transition: border-color .25s, transform .25s;
+    cursor: default;
+  }
+  .pod-card:hover {
+    border-color: var(--violet);
+    transform: translateY(-4px);
+  }
+  .pod-emoji { font-size: 40px; margin-bottom: 14px; }
+  .pod-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .pod-card p { color: var(--light); font-size: 14px; margin-bottom: 16px; }
+  .pod-price {
+    display: inline-block;
+    background: rgba(245,166,35,.1);
+    color: var(--gold);
+    border: 1px solid rgba(245,166,35,.25);
+    padding: 4px 14px; border-radius: 20px;
+    font-size: 13px; font-weight: 700;
+  }
+  .equipment-list {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+  }
+  .eq-tag {
+    background: rgba(108,99,255,.1);
+    border: 1px solid rgba(108,99,255,.2);
+    color: #A89FFF;
+    font-size: 12px; padding: 3px 10px; border-radius: 12px;
+  }
+
+  /* ── BENEFITS ── */
+  .benefits {
+    background: var(--surface);
+  }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1000px; margin: 0 auto;
+  }
+  .benefit {
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .benefit-icon {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    background: rgba(108,99,255,.1);
+    border: 1px solid rgba(108,99,255,.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .benefit h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .benefit p { color: var(--light); font-size: 14px; }
+
+  /* ── COUNTER ── */
+  .counter-section {
+    position: relative; z-index: 1;
+    background: linear-gradient(135deg, rgba(108,99,255,.08), rgba(155,93,229,.05));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 5%;
+    text-align: center;
+  }
+  .counter-label { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .counter-num {
+    font-size: clamp(48px, 8vw, 90px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .counter-sub { color: var(--light); font-size: 16px; }
+  .progress-wrap {
+    max-width: 380px; margin: 24px auto 0;
+    background: var(--border); border-radius: 4px; height: 6px; overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--violet), var(--gold));
+    border-radius: 4px;
+    animation: growBar 2s ease both;
+  }
+  @keyframes growBar { from { width: 0; } to { width: 73%; } }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 700px; margin: 0 auto; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%; background: var(--card);
+    border: none; color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px; font-weight: 700;
+    padding: 20px 24px;
+    text-align: right;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background .2s;
+  }
+  .faq-q:hover { background: #171728; }
+  .faq-q .arrow {
+    font-size: 12px; color: var(--muted);
+    transition: transform .3s;
+    flex-shrink: 0; margin-right: 12px;
+  }
+  .faq-q.open .arrow { transform: rotate(180deg); }
+  .faq-a {
+    display: none;
+    background: var(--surface);
+    padding: 0 24px;
+    color: var(--light); font-size: 15px; line-height: 1.7;
+    border-top: 1px solid var(--border);
+  }
+  .faq-a.open { display: block; padding: 20px 24px; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 100px 5%;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(108,99,255,.12), transparent);
+  }
+  .final-cta h2 {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900; margin-bottom: 16px;
+  }
+  .final-cta p {
+    color: var(--light); font-size: 18px; margin-bottom: 40px;
+  }
+  .cta-big {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--violet), var(--violet2));
+    color: white; border: none;
+    padding: 20px 48px; border-radius: 16px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 20px; font-weight: 800;
+    cursor: pointer; text-decoration: none;
+    transition: opacity .2s, transform .2s;
+    box-shadow: 0 0 40px rgba(108,99,255,.35);
+  }
+  .cta-big:hover { opacity: .9; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 40px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer .logo { font-size: 18px; }
+  footer p { color: var(--muted); font-size: 13px; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; }
+  .footer-links a:hover { color: var(--violet); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: white;
+    padding: 14px 28px; border-radius: 30px;
+    font-weight: 700; font-size: 15px;
+    z-index: 999; opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .waitlist-box { padding: 28px 20px; }
+    .stats { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Animated background -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">⚡</div>
+    Fit<span>Pod</span>
+  </a>
+  <a href="#waitlist" class="nav-cta">سجّل اهتمامك</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">
+    <span class="badge-dot"></span>
+    قادم قريباً في الرياض
+  </div>
+
+  <h1>
+    درّب بخصوصية تامة<br>
+    <span class="grad">في كبسولتك الخاصة</span>
+  </h1>
+
+  <p class="hero-sub">
+    احجز، ادفع، وادخل كبسولة تدريب خاصة بك — بدون انتظار، بدون ازدحام، بدون موظفين. متاحة 24 ساعة.
+  </p>
+
+  <!-- WAITLIST FORM -->
+  <div class="waitlist-box" id="waitlist">
+    <h2>🎯 كن من أوائل المستخدمين</h2>
+    <p>سجّل اهتمامك الآن واحصل على خصم 30% لأول شهر</p>
+
+    <div class="form-row" id="form-fields">
+      <div class="input-wrap">
+        <span class="icon">👤</span>
+        <input class="form-input" type="text" id="name" placeholder="اسمك الكريم" required>
+      </div>
+      <div class="input-wrap">
+        <span class="icon">📱</span>
+        <input class="form-input" type="tel" id="phone" placeholder="رقم الجوال (05xxxxxxxx)" dir="ltr" required>
+      </div>
+      <div class="input-wrap">
+        <span class="icon">📧</span>
+        <input class="form-input" type="email" id="email" placeholder="البريد الإلكتروني (اختياري)" dir="ltr">
+      </div>
+      <div class="input-wrap">
+        <span class="icon">🏙️</span>
+        <select class="form-input city-select" id="city">
+          <option value="">المدينة</option>
+          <option>الرياض</option>
+          <option>جدة</option>
+          <option>الدمام</option>
+          <option>مكة المكرمة</option>
+          <option>المدينة المنورة</option>
+          <option>أخرى</option>
+        </select>
+      </div>
+      <div class="input-wrap">
+        <span class="icon">🏋️</span>
+        <select class="form-input city-select" id="goal">
+          <option value="">اهتمامك الرياضي</option>
+          <option>تدريب مقاومة (أثقال)</option>
+          <option>كارديو وحرق دهون</option>
+          <option>لياقة عامة</option>
+          <option>تدريب شخصي خاص</option>
+        </select>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">
+        🚀 &nbsp; أريد أكون من الأوائل
+      </button>
+      <p class="privacy-note">🔒 بياناتك محمية ولن تُشارَك مع أي طرف ثالث</p>
+    </div>
+
+    <div class="success-msg" id="success-msg">
+      <div class="check">✅</div>
+      <h3>تم تسجيلك بنجاح!</h3>
+      <p>سنتواصل معك فور إطلاق الكبسولات<br>وستحصل على خصم 30% كعضو مؤسس</p>
+    </div>
+  </div>
+
+  <div class="social-proof">
+    <div class="avatars">
+      <span>🧑</span><span>👩</span><span>🧔</span><span>👨</span><span>🧕</span>
+    </div>
+    <p class="proof-text"><strong>+47 شخص</strong> سجّلوا اهتمامهم هذا الأسبوع</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal">
+    <div class="stat-num" data-count="24">0</div>
+    <div class="stat-label">ساعة متاحة يومياً</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num" data-count="4">0</div>
+    <div class="stat-label">أنواع كبسولات</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num" data-count="30">0</div>
+    <div class="stat-label">دقيقة — أقل جلسة</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <p class="section-label">كيف يعمل</p>
+  <h2 class="section-title">٤ خطوات وأنت تتدرب</h2>
+  <p class="section-sub">تجربة بدون احتكاك — من هاتفك إلى الكبسولة</p>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">📱</div>
+      <h3>احجز من هاتفك</h3>
+      <p>اختر الكبسولة والوقت المناسب لك — الحجز يأخذ أقل من دقيقة</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon">💳</div>
+      <h3>ادفع إلكترونياً</h3>
+      <p>مدى، Apple Pay، STC Pay — دفع آمن وفاتورة فورية</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon">🔓</div>
+      <h3>افتح الباب بـ QR</h3>
+      <p>عند وصولك، امسح الرمز أو افتح الباب مباشرة من التطبيق</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-icon">🏋️</div>
+      <h3>درّب بخصوصية تامة</h3>
+      <p>الكبسولة لك وحدك — لا أحد يزعجك، لا انتظار على الأجهزة</p>
+    </div>
+  </div>
+</section>
+
+<!-- POD TYPES -->
+<section class="section" style="background: var(--surface); padding-top: 80px; padding-bottom: 80px;">
+  <p class="section-label">أنواع الكبسولات</p>
+  <h2 class="section-title">اختر كبسولتك المثالية</h2>
+  <p class="section-sub">كل كبسولة مجهزة بالكامل لهدف تدريبي محدد</p>
+
+  <div class="pods-grid">
+    <div class="pod-card reveal">
+      <div class="pod-emoji">🏋️</div>
+      <h3>كبسولة المقاومة</h3>
+      <p>للراغبين في بناء العضلات وتدريب القوة</p>
+      <div class="equipment-list">
+        <span class="eq-tag">بار + أثقال</span>
+        <span class="eq-tag">تيلا</span>
+        <span class="eq-tag">دمبل</span>
+        <span class="eq-tag">حبل سحب</span>
+      </div>
+      <span class="pod-price">من 45 ريال / 30 دقيقة</span>
+    </div>
+    <div class="pod-card reveal">
+      <div class="pod-emoji">🚴</div>
+      <h3>كبسولة الكارديو</h3>
+      <p>للراغبين في حرق الدهون وتحسين اللياقة القلبية</p>
+      <div class="equipment-list">
+        <span class="eq-tag">تريدميل</span>
+        <span class="eq-tag">دراجة هوائية</span>
+        <span class="eq-tag">إليبتيكال</span>
+      </div>
+      <span class="pod-price">من 35 ريال / 30 دقيقة</span>
+    </div>
+    <div class="pod-card reveal">
+      <div class="pod-emoji">⚡</div>
+      <h3>كبسولة متعددة</h3>
+      <p>تجمع بين المقاومة والكارديو — الخيار الأشمل</p>
+      <div class="equipment-list">
+        <span class="eq-tag">جميع الأجهزة</span>
+        <span class="eq-tag">حصائر</span>
+        <span class="eq-tag">TRX</span>
+      </div>
+      <span class="pod-price">من 50 ريال / 30 دقيقة</span>
+    </div>
+    <div class="pod-card reveal">
+      <div class="pod-emoji">👑</div>
+      <h3>كبسولة التدريب الشخصي</h3>
+      <p>للتدريب مع مدرب خاص — مساحة أوسع وتجهيزات احترافية</p>
+      <div class="equipment-list">
+        <span class="eq-tag">معدات احترافية</span>
+        <span class="eq-tag">مرايا</span>
+        <span class="eq-tag">شاشة تفاعلية</span>
+      </div>
+      <span class="pod-price">من 70 ريال / 30 دقيقة</span>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER -->
+<div class="counter-section">
+  <p class="counter-label">🔥 الأماكن محدودة عند الإطلاق</p>
+  <div class="counter-num" id="counter">27</div>
+  <p class="counter-sub">مقعداً متبقياً في قائمة الأعضاء المؤسسين بخصم 30%</p>
+  <div class="progress-wrap">
+    <div class="progress-bar"></div>
+  </div>
+  <p style="color: var(--muted); font-size: 13px; margin-top: 10px;">73 من 100 مقعد تم الحجز</p>
+</div>
+
+<!-- BENEFITS -->
+<section class="section benefits">
+  <p class="section-label">لماذا FitPod</p>
+  <h2 class="section-title">التدريب بطريقة مختلفة</h2>
+  <p class="section-sub">لمن يريد الخصوصية والراحة والجودة في نفس الوقت</p>
+
+  <div class="benefits-grid">
+    <div class="benefit reveal">
+      <div class="benefit-icon">🔐</div>
+      <div>
+        <h3>خصوصية 100%</h3>
+        <p>الكبسولة لك وحدك طوال الجلسة — لا رياضيون آخرون، لا نظرات</p>
+      </div>
+    </div>
+    <div class="benefit reveal">
+      <div class="benefit-icon">🌙</div>
+      <div>
+        <h3>متاح 24/7</h3>
+        <p>تدرب في أي وقت — الفجر، منتصف الليل، العطل الرسمية</p>
+      </div>
+    </div>
+    <div class="benefit reveal">
+      <div class="benefit-icon">⏱️</div>
+      <div>
+        <h3>بدون انتظار</h3>
+        <p>احجز موعدك مسبقاً — الكبسولة تنتظرك لا العكس</p>
+      </div>
+    </div>
+    <div class="benefit reveal">
+      <div class="benefit-icon">🤖</div>
+      <div>
+        <h3>دخول ذكي بدون بشر</h3>
+        <p>QR Code يفتح الباب تلقائياً — لا موظف، لا تسجيل يدوي</p>
+      </div>
+    </div>
+    <div class="benefit reveal">
+      <div class="benefit-icon">🧹</div>
+      <div>
+        <h3>نظافة مضمونة</h3>
+        <p>تنظيف إلزامي بين كل جلسة — لأنك الشخص الوحيد الذي يستخدمها</p>
+      </div>
+    </div>
+    <div class="benefit reveal">
+      <div class="benefit-icon">💸</div>
+      <div>
+        <h3>ادفع على قدر استخدامك</h3>
+        <p>بدون اشتراك شهري إلزامي — ادفع للجلسة فقط عند الحاجة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="padding-top: 80px; padding-bottom: 80px;">
+  <p class="section-label">أسئلة شائعة</p>
+  <h2 class="section-title">لديك سؤال؟</h2>
+  <p class="section-sub" style="margin-bottom: 40px;">أجوبة على أكثر الأسئلة شيوعاً</p>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>كيف أفتح باب الكبسولة؟</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">عند حجزك، ستصلك رسالة بـ QR Code. عند وصولك للكبسولة، افتح التطبيق وامسح الرمز — الباب يفتح تلقائياً خلال ثوانٍ. يمكنك أيضاً الضغط على زر "افتح الباب" مباشرة من التطبيق.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>هل يمكنني إلغاء الحجز؟</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">نعم. إلغاء قبل 24 ساعة = استرداد كامل 100%. إلغاء قبل ساعتين = استرداد 50%. الإلغاء بعد ذلك لا يستحق استرداداً. الاسترداد يتم تلقائياً على نفس وسيلة الدفع.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>ما طرق الدفع المتاحة؟</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">مدى، Apple Pay، STC Pay، Visa، وMastercard. جميع المدفوعات مشفرة وآمنة. تصلك فاتورة ضريبية إلكترونية فور إتمام الدفع.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>هل يمكن للنساء استخدام الكبسولات؟</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">بالطبع. الكبسولات مصممة خصيصاً لتوفير أقصى درجات الخصوصية — الكبسولة مغلقة تماماً ولا يستطيع أحد الدخول أثناء جلستك. وهذا يجعلها خياراً مثالياً للنساء.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>ماذا لو حدث عطل في الأجهزة؟</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">يوجد زر طوارئ داخل التطبيق تستطيع الضغط عليه مباشرة. سيصل فريق الدعم إليك خلال 30 دقيقة. في حالة وجود عطل يؤثر على جلستك ستحصل على استرداد كامل أو تحويل للجلسة الأخرى.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>هل يمكنني تمديد جلستي؟</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a">نعم، إذا كانت الكبسولة غير محجوزة بعد انتهاء وقتك، ستظهر لك خيار التمديد تلقائياً قبل 10 دقائق من الانتهاء. تختار المدة الإضافية وتدفع مباشرة.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>لا تفوّت فرصة خصم 30%<br><span class="grad">كعضو مؤسس</span></h2>
+  <p>الأماكن محدودة — سجّل الآن قبل اكتمال العدد</p>
+  <a href="#waitlist" class="cta-big">سجّل اهتمامك مجاناً ←</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">
+    <div class="logo-icon">⚡</div>
+    Fit<span>Pod</span>
+  </a>
+  <p>© 2026 FitPod. جميع الحقوق محفوظة.</p>
+  <div class="footer-links">
+    <a href="#">سياسة الخصوصية</a>
+    <a href="#">الشروط والأحكام</a>
+    <a href="#">تواصل معنا</a>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ تم تسجيلك بنجاح!</div>
+
+<script>
+// ── CANVAS GRID ANIMATION ──
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, dots = [];
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); initDots(); });
+
+function initDots() {
+  dots = [];
+  const cols = Math.ceil(W / 60);
+  const rows = Math.ceil(H / 60);
+  for (let i = 0; i <= cols; i++) {
+    for (let j = 0; j <= rows; j++) {
+      dots.push({
+        x: i * 60, y: j * 60,
+        r: Math.random() * 1.2 + 0.3,
+        a: Math.random(),
+        speed: Math.random() * 0.008 + 0.003,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+}
+initDots();
+
+let t = 0;
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  t += 0.01;
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(108,99,255,0.06)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y < H; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // Animated dots
+  dots.forEach(d => {
+    const alpha = 0.15 + 0.6 * (0.5 + 0.5 * Math.sin(t * d.speed * 100 + d.phase));
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(108,99,255,${alpha})`;
+    ctx.fill();
+  });
+
+  // Glowing orb
+  const gx = W * 0.5 + Math.sin(t * 0.3) * W * 0.1;
+  const gy = H * 0.4 + Math.cos(t * 0.2) * H * 0.05;
+  const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, 350);
+  grad.addColorStop(0, 'rgba(108,99,255,0.06)');
+  grad.addColorStop(1, 'rgba(108,99,255,0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+// ── FORM SUBMIT ──
+function submitForm() {
+  const name  = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+
+  if (!name) { shake('name'); return; }
+  if (!phone || phone.length < 10) { shake('phone'); return; }
+
+  // Save to localStorage as demo
+  const leads = JSON.parse(localStorage.getItem('fitpod_leads') || '[]');
+  leads.push({
+    name, phone,
+    email: document.getElementById('email').value,
+    city:  document.getElementById('city').value,
+    goal:  document.getElementById('goal').value,
+    ts:    new Date().toISOString(),
+  });
+  localStorage.setItem('fitpod_leads', JSON.stringify(leads));
+
+  // Update counter
+  const cur = parseInt(document.getElementById('counter').textContent);
+  if (cur > 1) document.getElementById('counter').textContent = cur - 1;
+
+  // Show success
+  document.getElementById('form-fields').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+
+  // Toast
+  showToast('✅ تم تسجيلك! سنتواصل معك قريباً');
+
+  // Update social proof
+  const proofEl = document.querySelector('.proof-text strong');
+  const curCount = parseInt(proofEl.textContent.replace(/\D/g,''));
+  proofEl.textContent = `+${curCount + 1} شخص`;
+}
+
+function shake(id) {
+  const el = document.getElementById(id);
+  el.style.borderColor = '#EF4444';
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = 'shake .4s ease';
+  setTimeout(() => { el.style.borderColor = ''; }, 1500);
+}
+
+// ── FAQ ──
+function toggleFaq(btn) {
+  const ans = btn.nextElementSibling;
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(b => b.classList.remove('open'));
+  if (!isOpen) { ans.classList.add('open'); btn.classList.add('open'); }
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── COUNT UP ──
+document.querySelectorAll('.stat-num[data-count]').forEach(el => {
+  const target = parseInt(el.dataset.count);
+  let cur = 0;
+  const step = () => {
+    cur = Math.min(cur + Math.ceil(target / 30), target);
+    el.textContent = cur;
+    if (cur < target) requestAnimationFrame(step);
+  };
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { step(); obs.disconnect(); }
+  });
+  obs.observe(el);
+});
+
+// ── SHAKE KEYFRAME ──
+const style = document.createElement('style');
+style.textContent = `
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(5px); }
+}`;
+document.head.appendChild(style);
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href="#waitlist"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
